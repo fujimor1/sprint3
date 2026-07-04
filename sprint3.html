@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estado del Sprint 03 · Sierra Nevada IoT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A1620; --panel:#0F2230; --panel2:#15303F; --panel3:#1B3A4A;
+  --line:#1F3D4D; --line-soft:#173142;
+  --fg:#E7F1EE; --fg-dim:#7E9CA8; --fg-faint:#4D6975;
+  --signal:#2FD1C5; --trout:#E8836F;
+  --ok:#4FB286; --ok-bg:rgba(79,178,134,.13);
+  --warn:#E3A93D; --warn-bg:rgba(227,169,61,.13);
+  --bad:#DD5B52; --bad-bg:rgba(221,91,82,.14);
+  --font-display:'Space Grotesk',system-ui,sans-serif;
+  --font-body:'IBM Plex Sans',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:radial-gradient(ellipse 1100px 600px at 100% -10%, rgba(47,209,197,.05), transparent), var(--ink);
+  color:var(--fg); font-family:var(--font-body); font-size:15px; line-height:1.6; min-height:100vh;
+}
+::selection{background:var(--signal); color:var(--ink)}
+a{color:var(--signal)}
+.wrap{max-width:880px; margin:0 auto; padding:0 24px 80px}
+
+.topnav{position:sticky; top:0; z-index:50; background:rgba(9,20,32,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding:14px 24px}
+.topnav-inner{max-width:880px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px}
+.brand{display:flex; align-items:center; gap:9px}
+.brand .dot{width:8px; height:8px; border-radius:50%; background:var(--signal); position:relative}
+.brand .dot::after{content:''; position:absolute; inset:-5px; border-radius:50%; border:1px solid var(--signal); animation:ping 2.2s cubic-bezier(.2,.7,.3,1) infinite}
+@keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+.brand-text{font-family:var(--font-display); font-weight:700; font-size:13px}
+.nav-links{display:flex; gap:4px; flex-wrap:wrap}
+.nav-links a{font-family:var(--font-mono); font-size:10.5px; color:var(--fg-dim); text-decoration:none; padding:6px 10px; border-radius:6px; transition:all .15s}
+.nav-links a:hover{color:var(--signal); background:var(--panel2)}
+
+.hero{padding:48px 0 32px}
+.status-pill{display:inline-flex; align-items:center; gap:6px; font-family:var(--font-mono); font-size:10.5px; font-weight:600; padding:5px 12px; border-radius:20px; background:var(--ok-bg); color:var(--ok); margin-bottom:16px}
+.status-pill .pdot{width:6px; height:6px; border-radius:50%; background:var(--ok)}
+.hero h1{font-family:var(--font-display); font-size:30px; font-weight:700; line-height:1.2; margin-bottom:10px}
+.hero .sub{color:var(--fg-dim); font-size:14px; max-width:640px; margin-bottom:22px}
+.hero-meta{display:flex; flex-wrap:wrap; gap:26px}
+.hm-item .ml{font-family:var(--font-mono); font-size:9.5px; text-transform:uppercase; letter-spacing:1px; color:var(--fg-faint); margin-bottom:3px}
+.hm-item .mv{font-size:13px; font-weight:600}
+
+.howto{border:1px solid var(--line); border-radius:12px; margin:28px 0; overflow:hidden; background:var(--panel)}
+.howto-hdr{display:flex; align-items:center; justify-content:space-between; padding:15px 18px; cursor:pointer; background:var(--panel2)}
+.howto-hdr-title{display:flex; align-items:center; gap:9px; font-family:var(--font-display); font-weight:600; font-size:13.5px}
+.howto-chev{color:var(--fg-dim); transition:transform .25s; font-size:11px}
+.howto.open .howto-chev{transform:rotate(90deg)}
+.howto-body{max-height:0; overflow:hidden; transition:max-height .35s ease}
+.howto.open .howto-body{max-height:900px}
+.howto-inner{padding:18px 20px; font-size:13px; color:var(--fg-dim); line-height:1.75}
+.howto-inner b{color:var(--fg)}
+.howto-step{display:flex; gap:12px; margin-bottom:12px}
+.howto-step .stepnum{font-family:var(--font-mono); font-weight:700; color:var(--signal); flex-shrink:0; width:20px}
+.codebox{font-family:var(--font-mono); font-size:12px; background:var(--ink); border:1px solid var(--line); border-radius:7px; padding:9px 12px; color:var(--signal); margin:6px 0; overflow-x:auto; white-space:nowrap}
+
+.entregable{margin:40px 0; scroll-margin-top:80px}
+.ent-hdr{display:flex; align-items:center; gap:14px; margin-bottom:14px; flex-wrap:wrap}
+.ent-code{font-family:var(--font-mono); font-size:13px; font-weight:700; padding:5px 12px; border-radius:7px; background:var(--panel2); color:var(--signal); border:1px solid var(--line)}
+.ent-title{font-family:var(--font-display); font-size:21px; font-weight:700; flex:1; min-width:200px}
+.badge{font-family:var(--font-mono); font-size:10.5px; padding:4px 11px; border-radius:20px; font-weight:700}
+.b-done{background:var(--ok-bg); color:var(--ok)}
+.b-progress{background:var(--warn-bg); color:var(--warn)}
+.ent-meta{display:flex; gap:22px; flex-wrap:wrap; font-size:12px; color:var(--fg-dim); margin-bottom:18px; font-family:var(--font-mono)}
+.ent-desc{font-size:14px; color:var(--fg-dim); line-height:1.75; margin-bottom:16px}
+.ent-desc b{color:var(--fg)}
+.resultado-box{border-left:3px solid var(--ok); background:rgba(79,178,134,.07); border-radius:0 9px 9px 0; padding:14px 18px; margin-bottom:24px}
+.resultado-box .rk{font-family:var(--font-mono); font-size:10px; text-transform:uppercase; letter-spacing:1px; color:var(--ok); font-weight:700; margin-bottom:5px}
+.resultado-box .rv{font-size:13.5px; color:var(--fg)}
+
+.gallery-title{font-family:var(--font-display); font-size:14px; font-weight:600; margin-bottom:4px; display:flex; align-items:center; gap:8px}
+.gallery-title .eyebrow{font-family:var(--font-mono); font-size:9.5px; color:var(--signal); font-weight:600; letter-spacing:1px; background:rgba(47,209,197,.1); padding:2px 7px; border-radius:4px}
+
+/* ===== SUBSECCIONES DENTRO DE UN ENTREGABLE ===== */
+.subsection{border:1px solid var(--line); border-radius:12px; padding:20px 22px; margin-bottom:18px; background:rgba(15,34,48,.4)}
+.subsection-hdr{display:flex; align-items:center; gap:10px; margin-bottom:5px}
+.subsection-num{font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--ink); background:var(--signal); width:22px; height:22px; border-radius:6px; display:flex; align-items:center; justify-content:center; flex-shrink:0}
+.subsection-title{font-family:var(--font-display); font-size:15px; font-weight:600}
+.subsection-note{font-size:11.5px; color:var(--fg-faint); margin-bottom:14px; margin-left:32px}
+
+/* ===== TABLAS DE DATOS ===== */
+.data-table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:9px; margin-bottom:14px}
+table.data-table{width:100%; border-collapse:collapse; font-size:12px}
+table.data-table thead th{background:var(--panel2); color:var(--fg-dim); text-align:left; font-weight:600; font-size:10px; text-transform:uppercase; letter-spacing:.5px; padding:9px 12px; border-bottom:1px solid var(--line); white-space:nowrap}
+table.data-table tbody td{padding:8px 12px; border-bottom:1px solid var(--line-soft); color:var(--fg)}
+table.data-table tbody tr:last-child td{border-bottom:none}
+table.data-table .hu-code{font-family:var(--font-mono); font-weight:700; color:var(--signal)}
+table.data-table .sp-val{font-family:var(--font-mono); color:var(--fg-dim)}
+.kb-badge{font-family:var(--font-mono); font-size:9.5px; padding:3px 9px; border-radius:14px; font-weight:600; white-space:nowrap; display:inline-block}
+.kb-done{background:var(--ok-bg); color:var(--ok)}
+.kb-valid{background:rgba(47,209,197,.13); color:var(--signal)}
+.kb-analysis{background:var(--warn-bg); color:var(--warn)}
+.kb-pending{background:var(--panel3); color:var(--fg-dim)}
+.table-title{font-size:11.5px; color:var(--fg-dim); font-weight:600; margin:14px 0 8px; display:flex; align-items:center; gap:6px}
+.table-title:first-child{margin-top:0}
+.gallery-note{font-size:11.5px; color:var(--fg-faint); margin-bottom:14px}
+.gallery-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; margin-bottom:8px}
+.ev-slot{border:1px dashed var(--line); border-radius:10px; overflow:hidden; background:var(--panel)}
+.ev-img-wrap{position:relative; width:100%; aspect-ratio:4/3; background:var(--panel2); display:flex; align-items:center; justify-content:center; cursor:pointer; overflow:hidden}
+.ev-img-wrap img{width:100%; height:100%; object-fit:cover; display:block}
+.ev-placeholder{display:flex; flex-direction:column; align-items:center; gap:8px; color:var(--fg-faint); padding:16px; text-align:center; cursor:default}
+.ev-placeholder svg{opacity:.5}
+.ev-placeholder span{font-size:11px; font-family:var(--font-mono)}
+.ev-caption{padding:10px 12px; font-size:11.5px; color:var(--fg-dim); border-top:1px solid var(--line-soft)}
+.ev-caption b{color:var(--fg); display:block; margin-bottom:2px; font-size:11px}
+
+.docs-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px}
+.doc-slot{border:1px dashed var(--line); border-radius:10px; padding:16px; background:var(--panel)}
+.doc-slot .doc-name{font-weight:600; font-size:13px; margin-bottom:6px; display:flex; align-items:center; gap:8px}
+.doc-slot .doc-desc{font-size:11.5px; color:var(--fg-dim); margin-bottom:10px}
+.doc-embed{border-radius:7px; overflow:hidden; border:1px solid var(--line-soft); height:200px}
+.doc-embed iframe{width:100%; height:100%; border:none}
+
+hr.sep{border:none; border-top:1px solid var(--line); margin:36px 0}
+footer{margin-top:50px; text-align:center; font-size:11px; color:var(--fg-faint); font-family:var(--font-mono)}
+
+.lightbox{position:fixed; inset:0; background:rgba(5,10,16,.92); display:none; align-items:center; justify-content:center; z-index:500; padding:30px; cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:90vw; max-height:88vh; border-radius:8px; box-shadow:0 20px 60px rgba(0,0,0,.6)}
+
+@media(max-width:640px){
+  .hero h1{font-size:24px}
+  .ent-title{font-size:18px}
+  .nav-links{display:none}
+}
+@media(prefers-reduced-motion:reduce){ *{transition:none !important; animation:none !important} }
+</style>
+</head>
+<body>
+<script>
+function handleImgError(img){
+  var label = img.getAttribute('data-label') || 'Sin imagen aún';
+  var wrap = img.parentElement;
+  wrap.innerHTML = '';
+  var ph = document.createElement('div');
+  ph.className = 'ev-placeholder';
+  ph.innerHTML = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg><span>' + label + '</span>';
+  wrap.appendChild(ph);
+}
+
+function openLightbox(wrap){
+  var img = wrap.querySelector('img');
+  if(!img) return;
+  document.getElementById('lightboxImg').src = img.src;
+  document.getElementById('lightbox').classList.add('open');
+}
+</script>
+
+
+<div class="topnav">
+  <div class="topnav-inner">
+    <div class="brand"><span class="dot"></span><span class="brand-text">SIERRA NEVADA · SPRINT 03</span></div>
+    <div class="nav-links"><a href="#e05">E-05</a><a href="#e06">E-06</a></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <span class="status-pill" style="background:var(--warn-bg); color:var(--warn)"><span class="pdot" style="background:var(--warn)"></span>Sprint 03 en curso</span>
+    <h1>Estado del Sprint 03 — Módulo de Producción y Correlación Ambiental</h1>
+    <p class="sub">Sistema de Monitoreo IoT para la Gestión de la Producción Acuícola · Empresa Sierra Nevada, Huaral, Perú · Equipo UNTELS 2025-II</p>
+    <div class="hero-meta">
+      <div class="hm-item"><div class="ml">Período</div><div class="mv">Semanas 12 – 15</div></div>
+      <div class="hm-item"><div class="ml">Entregables</div><div class="mv">2 en desarrollo</div></div>
+      <div class="hm-item"><div class="ml">Proveedor</div><div class="mv">TechIoT Perú S.A.C.</div></div>
+      <div class="hm-item"><div class="ml">Criterios cumplidos</div><div class="mv">8 / 9 (89%)</div></div>
+    </div>
+  </div>
+
+  <div class="howto open" id="howtoPanel">
+    <div class="howto-hdr" onclick="document.getElementById('howtoPanel').classList.toggle('open')">
+      <div class="howto-hdr-title">📷 Cómo agregar tus propias imágenes desde Google Drive</div>
+      <span class="howto-chev">▸</span>
+    </div>
+    <div class="howto-body"><div class="howto-inner">
+      <div class="howto-step"><span class="stepnum">1.</span><div>Sube tu foto o captura a Google Drive y dale clic derecho → <b>Compartir</b> → cambia el acceso a <b>"Cualquier persona con el enlace"</b> (en modo Lector).</div></div>
+      <div class="howto-step"><span class="stepnum">2.</span><div>Copia el enlace. Va a verse así: <span class="codebox">https://drive.google.com/file/d/1A2b3C4d5E.../view?usp=sharing</span> El texto entre <code>/d/</code> y <code>/view</code> es el <b>ID del archivo</b>.</div></div>
+      <div class="howto-step"><span class="stepnum">3.</span><div>En este HTML, busca el bloque del entregable correspondiente y reemplaza <code>TU_ID_AQUI</code> en el <code>src</code> de la imagen por ese ID, usando este formato: <span class="codebox">https://drive.google.com/thumbnail?id=TU_ID_AQUI&sz=w1000</span></div></div>
+      <div class="howto-step"><span class="stepnum">4.</span><div>Para <b>documentos</b> (capturas en PDF, actas), usa en cambio este formato dentro del <code>iframe</code>: <span class="codebox">https://drive.google.com/file/d/TU_ID_AQUI/preview</span></div></div>
+      <div class="howto-step"><span class="stepnum">5.</span><div>Guarda el archivo y pégalo en Google Sites: <b>Insertar → Insertar código</b> (Embed) y pega todo el contenido de este HTML. Mientras no reemplaces los IDs, cada foto muestra un recuadro punteado de "Sin imagen aún" en su lugar — no se rompe nada.</div></div>
+    </div></div>
+  </div>
+
+  <div class="entregable" id="e05">
+    <div class="ent-hdr">
+      <span class="ent-code">E-05</span>
+      <h2 class="ent-title">Módulo de Producción — Registro Digital por Unidad</h2>
+      <span class="badge b-progress">◐ EN CURSO · 100%</span>
+    </div>
+    <div class="ent-meta">
+      <span>📅 Aceptación formal: pendiente (UAT)</span><span>✓ Criterios: 7/7</span><span>🏭 Desarrollado por: TechIoT Perú S.A.C.</span>
+    </div>
+    <p class="ent-desc">Digitalización del registro de producción que hasta el Sprint 01 se llevaba <b>manualmente en Excel</b> (ver E-07, Línea Base de Mortalidad). El módulo sigue de forma independiente las <b>23 unidades físicas reales</b> de la granja — <b>8 bastidores, 8 artesas y 7 jaulas</b> — cada una con su propia fecha de siembra, mortalidad diaria, ración de alimento y muestreos de crecimiento cada 15 días, consumiendo datos que en producción provendrán de la plataforma web de sensores (E-03/E-04) y que hoy alimenta un servicio backend equivalente mientras se conecta la fuente definitiva.</p>
+    <div class="resultado-box" style="border-left-color:var(--warn); background:rgba(227,169,61,.07)">
+      <div class="rk" style="color:var(--warn)">Resultado obtenido</div>
+      <div class="rv"><b>7 de 7 criterios funcionales completados.</b> Las 23 unidades quedan modeladas con cantidades realistas por unidad (no el lote completo), nunca dos lotes coinciden en la misma sub-etapa dentro de una misma zona, y la conversión alimenticia (CA) se calcula automáticamente. Queda pendiente la <b>validación formal UAT</b> con el cliente.</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-hdr"><span class="subsection-num">1</span><span class="subsection-title">Capturas Funcionales del Módulo de Producción</span></div>
+      <div class="subsection-note">Selector de zona/unidad, mortalidad diaria, crecimiento y biomasa</div>
+      <div class="gallery-grid">
+        <div class="ev-slot">
+          <div class="ev-img-wrap" onclick="openLightbox(this)">
+            <img src="fotos/seectodefotod.jpeg" alt="Selector de zona y unidad" data-label="Selector de zona/unidad" onerror="handleImgError(this)">
+          </div>
+          <div class="ev-caption"><b>Selector de zona y unidad</b>Tabs Bastidores/Artesas/Jaulas + chips por unidad con su sub-etapa actual</div>
+        </div>
+        <div class="ev-slot">
+          <div class="ev-img-wrap" onclick="openLightbox(this)">
+            <img src="fotos/tarjetadeestadodelote.jpeg" alt="Tarjeta de estado del lote" data-label="Estado del lote" onerror="handleImgError(this)">
+          </div>
+          <div class="ev-caption"><b>Tarjeta de estado del lote</b>Cantidad inicial, cantidad viva, % mortalidad y biomasa actual</div>
+        </div>
+        <div class="ev-slot">
+          <div class="ev-img-wrap" onclick="openLightbox(this)">
+            <img src="fotos/mortalidaddiaria.jpeg" alt="Gráfico de mortalidad diaria" data-label="Mortalidad diaria" onerror="handleImgError(this)">
+          </div>
+          <div class="ev-caption"><b>Mortalidad diaria por unidad</b>Barras coloreadas por sub-etapa (Alevines, Juveniles, Engorde...)</div>
+        </div>
+        <div class="ev-slot">
+          <div class="ev-img-wrap" onclick="openLightbox(this)">
+            <img src="fotos/crecimietn.jpeg" alt="Crecimiento y biomasa" data-label="Crecimiento y biomasa" onerror="handleImgError(this)">
+          </div>
+          <div class="ev-caption"><b>Crecimiento — peso y biomasa</b>Muestreos cada 15 días con conversión alimenticia (CA)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-hdr"><span class="subsection-num">2</span><span class="subsection-title">Esquema de Datos en Firestore</span></div>
+      <div class="subsection-note">Colecciones por unidad: mortalidad, crecimiento y alimentación</div>
+      <div class="gallery-grid">
+        <div class="ev-slot">
+          <div class="ev-img-wrap" onclick="openLightbox(this)">
+            <img src="fotos/mortalidad.jpeg" alt="Subcolección mortalidad" data-label="Subcolección mortalidad" onerror="handleImgError(this)">
+          </div>
+          <div class="ev-caption"><b>zones/artesas/unidades/u6/mortalidad</b>Documento de la unidad (cantidadInicial, etapaActual...) + registro diario por fecha</div>
+        </div>
+        <div class="ev-slot">
+          <div class="ev-img-wrap" onclick="openLightbox(this)">
+            <img src="fotos/crecimiento.jpeg" alt="Subcolección crecimiento" data-label="Subcolección crecimiento" onerror="handleImgError(this)">
+          </div>
+          <div class="ev-caption"><b>.../unidades/u3/crecimiento</b>Muestreos por fecha: pesoPromedioG, tallaPromedioCm, biomasaKg</div>
+        </div>
+        <div class="ev-slot">
+          <div class="ev-img-wrap" onclick="openLightbox(this)">
+            <img src="fotos/alimentacion.jpeg" alt="Subcolección alimentación" data-label="Subcolección alimentación" onerror="handleImgError(this)">
+          </div>
+          <div class="ev-caption"><b>.../unidades/u1/alimentacion</b>Ración diaria (alimentoKg) por fecha</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <div class="entregable" id="e06">
+    <div class="ent-hdr">
+      <span class="ent-code">E-06</span>
+      <h2 class="ent-title">Correlación Ambiental Oxígeno-Mortalidad</h2>
+      <span class="badge b-progress">◐ EN CURSO · 50%</span>
+    </div>
+    <div class="ent-meta">
+      <span>📅 Aceptación formal: pendiente (UAT)</span><span>✓ Criterios: 1/2</span><span>🏭 Desarrollado por: TechIoT Perú S.A.C.</span>
+    </div>
+    <p class="ent-desc">Análisis que cruza las lecturas de <b>oxígeno disuelto</b> con la <b>mortalidad diaria</b> de cada unidad. Incluye un gráfico de dispersión oxígeno-mortalidad y un coeficiente de correlación con etiqueta cualitativa (fuerte/moderada/débil). <b>No incluye todavía predicción ni proyección de tendencia</b> — queda como trabajo futuro, a definir en un próximo sprint.</p>
+    <div class="resultado-box" style="border-left-color:var(--warn); background:rgba(227,169,61,.07)">
+      <div class="rk" style="color:var(--warn)">Resultado obtenido</div>
+      <div class="rv"><b>1 de 2 criterios funcionales completados.</b> El gráfico de correlación está operativo y verificado: en unidades con días de oxígeno bajo, la correlación resultó consistentemente negativa (mortalidad sube cuando el oxígeno baja). Queda pendiente <b>integrar la fuente de oxígeno real</b> de la plataforma web (hoy se usa el servicio backend equivalente del E-05).</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-hdr"><span class="subsection-num">1</span><span class="subsection-title">Captura Funcional de la Correlación</span></div>
+      <div class="subsection-note">Dispersión oxígeno-mortalidad por unidad</div>
+      <div class="gallery-grid">
+        <div class="ev-slot">
+          <div class="ev-img-wrap" onclick="openLightbox(this)">
+            <img src="fotos/correlacion.jpeg" alt="Gráfico de dispersión" data-label="Correlación O2 vs mortalidad" onerror="handleImgError(this)">
+          </div>
+          <div class="ev-caption"><b>Correlación oxígeno vs. mortalidad</b>Cada punto es un día; color según estado (normal/advertencia/alerta)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-hdr"><span class="subsection-num">2</span><span class="subsection-title">Metodología de Cálculo</span></div>
+      <div class="subsection-note">Cómo se obtiene la correlación a partir de los mismos datos ya registrados</div>
+      <div class="table-title">🧮 Indicador calculado</div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Indicador</th><th>Base de cálculo</th><th>Salida</th></tr></thead>
+          <tbody>
+            <tr><td>Correlación O₂↔mortalidad</td><td class="sp-val">Coeficiente de Pearson, oxígeno diario vs. muertes diarias</td><td>-1 a 1, con etiqueta fuerte/moderada/débil</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12px; color:var(--fg-faint); margin-top:6px">Verificado con datos reales de la app: unidades con días de oxígeno por debajo del umbral muestran mortalidad promedio más alta y correlación negativa consistente (entre -0.17 y -0.68 según la unidad).</p>
+    </div>
+
+    <div class="gallery-title"><span class="eyebrow">DOCUMENTOS</span> Validación pendiente</div>
+    <div class="gallery-note">Para incrustar un PDF (checklist de UAT, acta), usa el formato de iframe explicado en la guía de arriba</div>
+    <div class="docs-grid">
+      <div class="doc-slot">
+        <div class="doc-name">📄 Checklist de UAT — E-05 y E-06</div>
+        <div class="doc-desc">Lista de verificación de la validación formal con el cliente (pendiente de completar)</div>
+        <div class="doc-embed">
+          <iframe src="https://drive.google.com/file/d/TU_ID_AQUI/preview" allow="autoplay"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <div class="entregable">
+    <div class="ent-hdr">
+      <span class="ent-code">HU</span>
+      <h2 class="ent-title">Tablero Kanban — Historias de Usuario</h2>
+    </div>
+    <div class="subsection-note" style="margin-left:0; margin-bottom:14px">Continúa el backlog desde el Sprint 02 (HU-01 a HU-15)</div>
+
+    <div class="table-title">📊 Resumen por estado</div>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Estado</th><th>N° Historias</th><th>Story Points</th><th>% del Sprint</th></tr></thead>
+        <tbody>
+          <tr><td><span class="kb-badge kb-done">Completado</span></td><td>7</td><td class="sp-val">39 SP</td><td>100%</td></tr>
+          <tr style="font-weight:600"><td>Total</td><td>7</td><td class="sp-val">39 SP</td><td>100%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-title">📋 Detalle por historia de usuario</div>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Código</th><th>Historia</th><th>SP</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td class="hu-code">HU-16</td><td>Modelar 23 unidades físicas por zona (bastidores/artesas/jaulas)</td><td class="sp-val">8</td><td><span class="kb-badge kb-done">Completado</span></td></tr>
+          <tr><td class="hu-code">HU-17</td><td>Registro diario de mortalidad por unidad</td><td class="sp-val">5</td><td><span class="kb-badge kb-done">Completado</span></td></tr>
+          <tr><td class="hu-code">HU-18</td><td>Registro diario de ración de alimento</td><td class="sp-val">5</td><td><span class="kb-badge kb-done">Completado</span></td></tr>
+          <tr><td class="hu-code">HU-19</td><td>Muestreo de crecimiento y biomasa cada 15 días</td><td class="sp-val">5</td><td><span class="kb-badge kb-done">Completado</span></td></tr>
+          <tr><td class="hu-code">HU-20</td><td>Cálculo automático de conversión alimenticia (CA)</td><td class="sp-val">3</td><td><span class="kb-badge kb-done">Completado</span></td></tr>
+          <tr><td class="hu-code">HU-21</td><td>Gráfico de correlación oxígeno vs. mortalidad</td><td class="sp-val">5</td><td><span class="kb-badge kb-done">Completado</span></td></tr>
+          <tr><td class="hu-code">HU-22</td><td>Servicio backend de generación continua de datos</td><td class="sp-val">8</td><td><span class="kb-badge kb-done">Completado</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>SIERRA NEVADA · SISTEMA DE MONITOREO IoT — PROYECTO ACADÉMICO UNTELS 2025-II · SPRINT 03</footer>
+
+</div>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+</body>
+</html>
